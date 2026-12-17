@@ -1,3 +1,3 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto-tests</title>
-<body style="background:#111318;color:#F3F4F6;font:16px/1.7 system-ui;padding:16px"><h1>Auto-tests : validation d'import</h1><div id="r"></div>
-<script type="module">import{run}from './selftest.js';const r=run();document.getElementById('r').innerHTML=r.map(x=>`<div>${x.ok?'✅':'❌'} ${x.nom}</div>`).join('')+`<p><b>${r.filter(x=>x.ok).length}/${r.length} réussis</b></p>`</script></body></html>
+<body style="background:#111318;color:#F3F4F6;font:16px/1.7 system-ui;padding:16px"><h1>Auto-tests : validation d'import et export</h1><div id="r"></div>
+<script type="module">import{run}from './selftest.js';import{run as runExport}from './selftest-export.js';const r=[...run(),...await runExport()];document.getElementById('r').innerHTML=r.map(x=>`<div>${x.ok?'✅':'❌'} ${x.nom}</div>`).join('')+`<p><b>${r.filter(x=>x.ok).length}/${r.length} réussis</b></p>`</script></body></html>
