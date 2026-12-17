@@ -11,7 +11,7 @@ async function view(root){
  root.append(
   h('section',{class:'card'},h('h3',{},'Sauvegarde'),h('p',{class:st.warn?'warn-t':'mut'},st.t),
    h('p',{class:'mut'},'Fais un export régulièrement : le navigateur peut effacer les données locales, même si l\'app est installée sur l\'écran d\'accueil.'),
-   h('div',{class:'row'},h('button',{class:'btn',onclick:async()=>{try{if(await exportData()){toast('Sauvegarde créée.');root.replaceChildren();view(root)}}catch(e){toast('Échec : '+e.message)}}},'Exporter (JSON)'))),
+   h('div',{class:'row'},h('button',{class:'btn',onclick:async()=>{try{const r=await exportData();if(r){toast(r==='partagé'?'Sauvegarde partagée.':'Fichier JSON généré : vérifie ton dossier Téléchargements.');root.replaceChildren();view(root)}}catch(e){toast('Échec : '+e.message)}}},'Exporter (JSON)'))),
   h('section',{class:'card'},h('h3',{},'Restauration'),
    h('p',{class:'mut'},'Fusionner garde, pour chaque élément, la version la plus récente. Remplacer efface les données actuelles.'),
    h('div',{class:'row'},h('button',{class:'btn alt',onclick:pick('merge')},'Importer (fusionner)'),h('button',{class:'btn alt',onclick:pick('replace')},'Importer (remplacer)')),file),
