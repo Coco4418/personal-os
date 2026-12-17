@@ -2,7 +2,10 @@
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const str=v=>typeof v==='string'&&v.trim()!=='';
 const iso=v=>typeof v==='string'&&!isNaN(Date.parse(v));
-const day=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v));
+// Jour calendaire réel : on reconstruit la date et on refuse toute normalisation (ex. 2026-02-31 -> 03-03).
+const day=v=>{const m=typeof v==='string'&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);if(!m)return false;
+ const y=+m[1],mo=+m[2],d=+m[3],t=new Date(0);t.setUTCFullYear(y,mo-1,d);
+ return t.getUTCFullYear()===y&&t.getUTCMonth()===mo-1&&t.getUTCDate()===d};
 const bool=v=>typeof v==='boolean';
 const opt=f=>v=>v===undefined||f(v);
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
