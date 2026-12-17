@@ -1,11 +1,11 @@
 // Seul point d'accès à IndexedDB. Suppression logique (deletedAt) pour préparer la synchro.
-export const VER=1,NAME='personal-os';
+export const VER=2,NAME='personal-os';
 // since = version du schéma où le store est apparu (sert à valider d'anciennes sauvegardes).
-export const STORES={meta:{key:'key',since:1},tasks:{idx:['date','done'],since:1},quoteState:{since:1}};
+export const STORES={meta:{key:'key',since:1},tasks:{idx:['date','done'],since:1},quoteState:{since:1},cyclingSessions:{idx:['date'],since:2}};
 let _db;
 export const open=()=>_db??=new Promise((ok,ko)=>{const r=indexedDB.open(NAME,VER);
  r.onupgradeneeded=()=>{const d=r.result;for(const[n,c]of Object.entries(STORES))if(!d.objectStoreNames.contains(n)){const s=d.createObjectStore(n,{keyPath:c.key||'id'});(c.idx||[]).forEach(i=>s.createIndex(i,i))}};
- r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+ r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();_db=undefined};ok(r.result)};r.onerror=()=>ko(r.error)});
 const tx=async(s,m,f)=>{const d=await open();return new Promise((ok,ko)=>{const t=d.transaction(s,m);const q=f(t.objectStore(s));t.oncomplete=()=>ok(q?.result);t.onerror=()=>ko(t.error)})};
 export const allRaw=s=>tx(s,'readonly',o=>o.getAll());
 export const all=async s=>(await allRaw(s)).filter(x=>!x.deletedAt);

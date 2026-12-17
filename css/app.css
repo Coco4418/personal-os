@@ -38,3 +38,9 @@ input:focus{outline:2px solid var(--ac);outline-offset:1px}
  #bar a{flex:1;flex-direction:column;gap:0;justify-content:center;font-size:.7rem;min-height:var(--bar);padding:4px 0;text-align:center;border-radius:0}
  #bar a.on{background:none}.ic{font-size:1.3rem}
 }
+.f{display:block;margin-bottom:8px;font-size:.85rem;color:var(--tx2)}.f input,.f textarea{margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.err{display:block;color:#ff8a80;font-size:.8rem}.err:empty{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--bg);border-radius:10px;padding:10px}.stat b{display:block;font-size:1.3rem;color:var(--ac)}.stat small{color:var(--tx2)}
+.t{width:100%;border-collapse:collapse}.t td,.t th{padding:8px 4px;border-bottom:1px solid var(--bd);text-align:right}.t th:first-child,.t td:first-child{text-align:left}
+.btn[disabled]{opacity:.35;cursor:default}.list li a{display:block;padding:10px 0;text-decoration:none;color:var(--tx)}

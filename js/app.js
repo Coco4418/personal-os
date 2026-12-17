@@ -5,8 +5,9 @@ import{start}from './core/router.js';
 import dashboard from './modules/dashboard.js';
 import settings from './modules/settings.js';
 import stub from './modules/stub.js';
+import cycling from './modules/cycling.js';
 import more from './modules/more.js';
-const mods=[dashboard,stub('goals','Objectifs','🎯','phase 2'),stub('cycling','Cycling','🚴','phase 2'),stub('career','Projets','💼','phase 3'),
+const mods=[dashboard,stub('goals','Objectifs','🎯','phase 2'),cycling,stub('career','Projets','💼','phase 3'),
  stub('finance','Finances','💶','phase 3'),stub('learning','Apprentissage','📚','phase 3'),stub('journal','Journal','📓','phase 2'),settings];
 const all=[...mods,more(mods)],bar=['dashboard','goals','cycling','journal','more'];
 const link=m=>h('a',{href:'#/'+m.id,'data-id':m.id},h('span',{class:'ic'},m.icon),h('span',{},m.label));
